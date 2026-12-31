@@ -1,10 +1,14 @@
-# Akshay Ghavale - Full Stack Portfolio
+# Akshay Ghavale — Software Engineer Portfolio
 
-A modern, interactive developer portfolio showcasing backend engineering expertise with Spring Boot and Cloud technologies.
+Recruiter-facing portfolio covering production applied AI, Java/Spring Boot backend engineering, and Google Cloud delivery. The frontend displays curated case studies, accurate career history, selected projects, and public CV downloads.
+
+**Live portfolio:** https://akshay-ghavale-portfolio.vercel.app/
+
+The frontend is self-contained: content lives in `frontend/src/portfolio.ts` and public CVs in `frontend/public/cv/`. Email and LinkedIn links work without a backend, and the previous backend remains available in the repository as an optional project. The public CV copies omit private phone details.
 
 ## 🚀 Tech Stack
 
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS, Framer Motion
+- **Frontend**: React, TypeScript, Vite, Tailwind CSS
 - **Backend**: Java, Spring Boot, Spring Data JPA, Hibernate
 - **Database**: MySQL
 - **Cloud/DevOps**: (Configured for) Google Cloud Run, Docker, GitHub Actions
@@ -17,12 +21,12 @@ A modern, interactive developer portfolio showcasing backend engineering experti
 
 ## 🛠️ Local Setup
 
-### 1. Database (MySQL)
+### Optional backend: Database (MySQL)
 - Create a database named `portfolio_db`.
 - Run the script in `schema.sql` to create the `contact_messages` table.
 - Update `backend/src/main/resources/application.properties` with your MySQL credentials.
 
-### 2. Backend (Spring Boot)
+### Optional backend: Spring Boot
 - Navigate to `backend/`.
 - Run using Maven:
   ```bash
@@ -30,7 +34,7 @@ A modern, interactive developer portfolio showcasing backend engineering experti
   ```
 - The API will be available at `http://localhost:8080`.
 
-### 3. Frontend (React)
+### Frontend (React) — no backend required
 - Navigate to `frontend/`.
 - Install dependencies:
   ```bash
@@ -54,7 +58,7 @@ Deploy highly-scalable containers directly to `europe-west3` (Frankfurt) for ult
    gcloud run deploy portfolio-backend --source . --region europe-west3 --allow-unauthenticated --max-instances 1 --set-env-vars="spring.mail.password=YOUR_APP_PASSWORD,spring.datasource.url=jdbc:h2:mem:portfolio_db;MODE=MySQL"
    ```
 3. **Deploy Frontend**:
-   Update `VITE_API_BASE_URL` in `frontend/src/App.tsx` with your new backend URL, then deploy:
+   The recruiter-facing frontend requires no backend URL. Deploy it with:
    ```bash
    cd frontend
    gcloud run deploy portfolio-frontend --source . --region europe-west3 --allow-unauthenticated --max-instances 1
@@ -63,7 +67,7 @@ Deploy highly-scalable containers directly to `europe-west3` (Frankfurt) for ult
 ### Option 2: Render & Vercel (Automated CI/CD)
 Push this repository securely to GitHub to unlock automated deployments:
 1. **Backend ([Render.com](https://render.com))**: Create a New Web Service, connect your Repo, and Render will auto-detect the provided `Dockerfile`. Add the environment variables from Option 1.
-2. **Frontend ([Vercel.com](https://vercel.com))**: Import your Repo, set the Root Directory to `frontend/`, add your backend URL to Environment Variables as `VITE_API_BASE_URL`, and click Deploy!
+2. **Frontend ([Vercel.com](https://vercel.com))**: Import your Repo, set the Root Directory to `frontend/`, use `npm run build` and output directory `dist`, and click Deploy. The public portfolio requires no backend environment variables.
 
 ---
-Built by Antigravity (Google Deepmind) for Akshay Ghavale.
+Original implementation by Antigravity (Google Deepmind); portfolio content and recruiter experience refreshed.
