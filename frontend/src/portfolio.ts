@@ -14,11 +14,10 @@ export const experiences = [
     period: "Jun 2025 – Present",
     location: "Frankfurt, Germany",
     points: [
-      "Independently migrated the production Meet5 Bot from App Engine to Cloud Run, including containerization, CI/CD and deployment validation.",
-      "Integrated Gemini on Vertex AI for venue ranking and multilingual generation with structured outputs, prompt testing and human review.",
-      "Delivered Java/Spring Boot REST APIs, scheduled workflows and asynchronous processing for internal product operations.",
-      "Contributed to secure cloud delivery, database reliability, migration planning, production troubleshooting and root-cause analysis.",
-      "Collaborated with non-technical product users, QA and engineering colleagues to define, demonstrate and improve features.",
+      "Independently migrated a production Spring Boot service from App Engine to Cloud Run and replaced manual deployments with automated GitHub Actions releases.",
+      "Integrated Gemini on Vertex AI for model-assisted ranking and delivered multilingual content with rule-based checks, human review and feedback from internal teams.",
+      "Delivered self-service operations tools, REST APIs and asynchronous workflows; collaborated with internal stakeholders in four countries.",
+      "Contributed to MySQL reliability, database migrations, email platform integration, managed secrets and production troubleshooting.",
     ],
   },
   {
@@ -34,32 +33,44 @@ export const experiences = [
     company: "FlowLogiX",
     role: "Working Student – Backend Development",
     period: "Jan 2023 – Jul 2023",
-    points: ["Contributed to backend application development."],
+    points: ["Contributed to Python backend applications and REST APIs using Flask and Django."],
   },
   {
     company: "Mannara Technologies (EduBrite project)",
     role: "Full Stack Developer",
     period: "Jan 2021 – Sep 2022",
     points: [
-      "Developed learning management system modules using Java, Spring, Hibernate/JPA, JSP and SQL; supported testing and code reviews.",
+      "Developed learning management system modules using Java, Spring, JSP and SQL; supported testing and code reviews.",
     ],
+  },
+  {
+    company: "Cognizant",
+    role: "Program Analyst Trainee",
+    period: "Dec 2019 – Dec 2020",
+    points: ["Supported client issue resolution and software bug fixes."],
   },
 ];
 
 export const skills = [
-  { title: "Backend & data", items: ["Java 17", "Spring Boot", "REST APIs", "OpenAPI", "Hibernate/JPA", "MySQL", "SQL", "Flyway", "Kotlin (working knowledge)"] },
+  { title: "Backend & data", items: ["Java 17", "Spring Boot", "REST APIs", "OpenAPI", "MySQL", "SQL", "Flyway", "Kotlin (working knowledge)"] },
   { title: "Cloud & delivery", items: ["Google Cloud Platform", "Cloud Run", "App Engine", "Cloud SQL", "Cloud Tasks", "Cloud Scheduler", "Docker", "Artifact Registry", "GitHub Actions", "CI/CD", "Terraform (working knowledge)"] },
-  { title: "Applied AI", items: ["Gemini", "Vertex AI", "LLM API integration", "Prompt engineering", "Structured outputs", "Human-in-the-loop review", "Manual evaluation", "Dry runs"] },
-  { title: "Quality & reliability", items: ["JUnit", "Testcontainers", "Integration testing", "Cloud Logging", "IAM", "Secret Manager", "Root-cause analysis", "Rollback planning"] },
+  { title: "Applied AI", items: ["Gemini", "Vertex AI", "LLM API integration", "Prompt engineering", "Human-in-the-loop review", "Manual evaluation", "Dry runs"] },
+  { title: "Quality & reliability", items: ["Code review", "QA collaboration", "Cloud Logging", "IAM", "Secret Manager", "Root-cause analysis", "Rollback planning"] },
   { title: "AI-assisted engineering", items: ["Claude Code", "Model Context Protocol (MCP)", "Reusable assistant skills", "Git", "Jira", "Notion"] },
-  { title: "Academic & personal projects", items: ["Python", "Django", "Flask", "React", "TypeScript", "SPARQL", "CNN", "LSTM"] },
+  { title: "Academic & personal projects", items: ["Python", "Django", "Flask", "React", "spaCy", "RDF", "SPARQL", "Blazegraph", "Google Gemma", "OpenRouter"] },
 ];
 
 export const projects = [
   {
+    title: "Master’s thesis: Chatbot Interaction Patterns in Dark Patterns",
+    description: "Built an LLM-powered Java chatbot prototype with Google Gemma via OpenRouter to study deceptive conversational design. Evaluated user autonomy, perceived manipulation and usability with nine participants using UEQ and qualitative feedback. Submitted May 2025 at TU Chemnitz.",
+    technologies: ["Java", "Google Gemma", "OpenRouter", "LLM integration", "User experience evaluation"],
+    url: null,
+  },
+  {
     title: "CampusFlow",
-    description: "University-course comparison platform integrating semantic data sources, with a Python/Django backend and React frontend.",
-    technologies: ["Python", "Django", "React", "MySQL", "SPARQL"],
+    description: "I worked on Automate Pro, a university module comparison workflow. It filters courses by academic credits and workload, compares module content with spaCy and automates RDF ingestion into Blazegraph. Built with a five-member team.",
+    technologies: ["Python", "spaCy", "Django", "RDF", "SPARQL", "Blazegraph"],
     url: "https://github.com/akg1998/CampusFlow",
   },
   {

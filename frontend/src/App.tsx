@@ -64,7 +64,7 @@ function Hero() {
       <div className="hero-copy">
         <p className="hero-name">Software Engineer at Meet5</p>
         <h1 id="hero-heading">{profile.name}</h1>
-        <p className="hero-description">I build Java and Spring Boot services on Google Cloud. At Meet5, I moved our bot to Cloud Run and helped country teams choose venues and draft activities in four languages with Gemini.</p>
+        <p className="hero-description">I build Java and Spring Boot services on Google Cloud. At Meet5, I migrated a production service to Cloud Run, integrated Gemini into product workflows and delivered self-service tools for internal teams.</p>
         <p className="location"><MapPin size={17} aria-hidden="true" /> {profile.location}</p>
         <div className="actions">
           <a className="button primary" href="#case-studies">Explore my work <ArrowDown size={18} aria-hidden="true" /></a>
@@ -84,25 +84,25 @@ function Hero() {
 }
 
 const stories = [
-  ["Moving the Meet5 Bot to Cloud Run", "Cloud migration",
+  ["Moving a service to Cloud Run", "Cloud migration",
    "How would I undo a bad release?",
    "I handled the move from App Engine to Cloud Run independently. The Java service was already in production, so I needed a way to check a new version and return to the previous one.",
-   "I packaged the Spring Boot service with Docker, stored the image in Artifact Registry and automated deployment with GitHub Actions. I used staging environments to validate changes before rollout.",
+   "I packaged the Spring Boot service with Docker, stored the image in Artifact Registry and automated deployment with GitHub Actions. I used a separate test service to validate changes before rollout.",
    "Cloud Run revisions gave me a way to roll back a release. That was the part I wanted settled before switching traffic."],
-  ["Choosing venues with Gemini", "Applied AI",
+  ["Ranking with Gemini", "Applied AI",
    "Which decisions should stay with people?",
-   "A teammate’s Python prototype ranked possible venues. My job was to bring that idea into the Java service our teams used to plan activities.",
-   "I combined rule-based filters with Gemini ranking on Vertex AI. For titles and descriptions, I requested structured output and added a dry run so country teams could try prompts and review the results.",
-   "The workflow supports four languages. Feedback from the teams helped me refine the wording, and people still approve the suggestions."],
+   "A teammate developed a Python prototype for ranking recommendations. My job was to bring that idea into a production Java service.",
+   "I combined rule-based filters with Gemini ranking on Vertex AI. I also delivered content generation and preview tools so internal teams could test output and provide feedback.",
+   "The workflow supports four languages. Feedback from the teams helped me refine the wording, and human review remains part of the workflow."],
   ["Scheduling recurring activities", "Backend",
    "What happens if a scheduled job runs twice?",
    "Community managers needed to schedule activities and invitations without repeating the same steps by hand. A repeated request could also repeat the work.",
    "I built REST endpoints and used Cloud Scheduler and Cloud Tasks to run work asynchronously. I added duplicate checks and implemented invitation and cancellation rules.",
-   "Teams could schedule recurring work through the product. The backend handled repeated requests without creating duplicate work."],
+   "Teams could schedule recurring work through the product, with duplicate-run protection in the backend."],
   ["Planning changes with Claude Code", "Developer tools",
    "What should a reviewer know before a release?",
    "I wanted the same questions about risk, testing and rollback to come up each time I prepared a change.",
-   "I built reusable Claude Code instructions and connected Git and Notion through the Model Context Protocol (MCP). The workflow helps draft documentation and prompts me to check the plan.",
+   "I created reusable Claude Code instructions and used MCP tools to support documentation and code review. The workflow helps draft documentation and prompts me to check the plan.",
    "I use the draft as a starting point. I check the assumptions against the product, decide how to test the change and take responsibility for the release."],
 ];
 
@@ -169,7 +169,7 @@ function Projects() {
           <h3>{project.title}</h3>
           <p>{project.description}</p>
           <p className="stack">{project.technologies.join(" · ")}</p>
-          <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer"><Github size={18} aria-hidden="true" /> View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+          {project.url && <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer"><Github size={18} aria-hidden="true" /> View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>}
         </article>)}
       </div>
       <a className="text-link more-projects" href={profile.github} target="_blank" rel="noopener noreferrer">More projects on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
