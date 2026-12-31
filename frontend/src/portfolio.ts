@@ -37,7 +37,7 @@ export const experiences = [
     points: ["Contributed to backend application development."],
   },
   {
-    company: "EduBrite Systems Inc.",
+    company: "Mannara Technologies (EduBrite project)",
     role: "Full Stack Developer",
     period: "Jan 2021 – Sep 2022",
     points: [
