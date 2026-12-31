@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Briefcase, Cloud, Code2, Download, FileText, Github, GraduationCap, Linkedin, Mail, MapPin, Menu, Moon, Shield, Sparkles, Sun, Terminal, X } from "lucide-react";
-import { caseStudies, education, experiences, profile, projects, resumes, skills } from "./portfolio";
+import { education, experiences, profile, projects, resumes, skills } from "./portfolio";
 
 const navigation = [
   { label: "Case studies", href: "#case-studies" },
@@ -13,7 +13,7 @@ const navigation = [
 
 function useTheme() {
   const [isDark, setIsDark] = useState(() => {
-    try { return localStorage.getItem("theme") !== "light"; }
+    try { return localStorage.getItem("theme") === "dark"; }
     catch { return true; }
   });
   useEffect(() => {
@@ -58,26 +58,22 @@ function Section({ id, title, description, children }: { id: string; title: stri
   );
 }
 
-function Tags({ items }: { items: string[] }) {
-  return <ul className="tags" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul>;
-}
-
 function Hero() {
   return (
     <section className="hero shell" aria-labelledby="hero-heading">
       <div className="hero-copy">
-        <p className="hero-name">{profile.name}</p>
-        <h1 id="hero-heading">Software Engineer<br /><span className="gradient-text">Applied AI, Backend<br className="hero-break" /> &amp; Cloud.</span></h1>
-        <p className="hero-description">I build and operate production Java and Spring Boot services on Google Cloud, integrate LLM features into real products, and turn business requirements into reliable, secure workflows.</p>
+        <p className="hero-name">Software Engineer at Meet5</p>
+        <h1 id="hero-heading">{profile.name}</h1>
+        <p className="hero-description">I build Java and Spring Boot services on Google Cloud. At Meet5, I moved our bot to Cloud Run and helped country teams choose venues and draft activities in four languages with Gemini.</p>
         <p className="location"><MapPin size={17} aria-hidden="true" /> {profile.location}</p>
         <div className="actions">
-          <a className="button primary" href="#case-studies">View case studies <ArrowDown size={18} aria-hidden="true" /></a>
+          <a className="button primary" href="#case-studies">Explore my work <ArrowDown size={18} aria-hidden="true" /></a>
           <a className="button secondary" href="#cv">View CVs <FileText size={18} aria-hidden="true" /></a>
         </div>
       </div>
       <div className="portrait-block">
         <img src="/profile.png" alt="Akshay Ghavale" width="460" height="460" className="portrait" />
-        <p className="portrait-caption">Software Engineer at Meet5</p>
+        
         <div className="hero-links">
           <a href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
@@ -87,27 +83,46 @@ function Hero() {
   );
 }
 
-const caseIcons = [Sparkles, Cloud, Terminal, Code2];
+const stories = [
+  ["Moving the Meet5 Bot to Cloud Run", "Cloud migration",
+   "How would I undo a bad release?",
+   "I handled the move from App Engine to Cloud Run independently. The Java service was already in production, so I needed a way to check a new version and return to the previous one.",
+   "I packaged the Spring Boot service with Docker, stored the image in Artifact Registry and automated deployment with GitHub Actions. I used staging environments to validate changes before rollout.",
+   "Cloud Run revisions gave me a way to roll back a release. That was the part I wanted settled before switching traffic."],
+  ["Choosing venues with Gemini", "Applied AI",
+   "Which decisions should stay with people?",
+   "A teammate’s Python prototype ranked possible venues. My job was to bring that idea into the Java service our teams used to plan activities.",
+   "I combined rule-based filters with Gemini ranking on Vertex AI. For titles and descriptions, I requested structured output and added a dry run so country teams could try prompts and review the results.",
+   "The workflow supports four languages. Feedback from the teams helped me refine the wording, and people still approve the suggestions."],
+  ["Scheduling recurring activities", "Backend",
+   "What happens if a scheduled job runs twice?",
+   "Community managers needed to schedule activities and invitations without repeating the same steps by hand. A repeated request could also repeat the work.",
+   "I built REST endpoints and used Cloud Scheduler and Cloud Tasks to run work asynchronously. I added duplicate checks and implemented invitation and cancellation rules.",
+   "Teams could schedule recurring work through the product. The backend handled repeated requests without creating duplicate work."],
+  ["Planning changes with Claude Code", "Developer tools",
+   "What should a reviewer know before a release?",
+   "I wanted the same questions about risk, testing and rollback to come up each time I prepared a change.",
+   "I built reusable Claude Code instructions and connected Git and Notion through the Model Context Protocol (MCP). The workflow helps draft documentation and prompts me to check the plan.",
+   "I use the draft as a starting point. I check the assumptions against the product, decide how to test the change and take responsibility for the release."],
+];
+
 function CaseStudies() {
-  return (
-    <Section id="case-studies" title="Engineering case studies" description="Selected production work at Meet5, from AI integration to cloud and product delivery.">
-      <div className="case-grid">
-        {caseStudies.map((study, index) => {
-          const Icon = caseIcons[index];
-          return <article className="panel case-card" key={study.title}>
-            <div className="case-top"><span className="icon-tile"><Icon size={24} aria-hidden="true" /></span><span className="category">{study.category}</span></div>
-            <h3>{study.title}</h3>
-            <dl className="case-details">
-              <div><dt>Challenge</dt><dd>{study.challenge}</dd></div>
-              <div><dt>My contribution</dt><dd>{study.contribution}</dd></div>
-              <div><dt>Outcome</dt><dd>{study.outcome}</dd></div>
-            </dl>
-            <Tags items={study.technologies} />
-          </article>;
-        })}
+  const [selected, select] = useState(0);
+  const story = stories[selected];
+  return <Section id="case-studies" title="Engineering notes from Meet5">
+    <div className="reader">
+      <div className="choices" role="group" aria-label="Choose a case study">
+        {stories.map(([title, area], index) =>
+          <button key={title} type="button" aria-pressed={selected === index} aria-controls="story" onClick={() => select(index)}>
+            <small>{area}</small>{title}
+          </button>)}
       </div>
-    </Section>
-  );
+      <article id="story" aria-live="polite" aria-atomic="true">
+        <h3>{story[2]}</h3>
+        {story.slice(3).map(line => <p key={line}>{line}</p>)}
+      </article>
+    </div>
+  </Section>;
 }
 
 function Experience() {
@@ -138,7 +153,7 @@ function Skills() {
       <div className="skills-grid">
         {skills.map((group, index) => {
           const Icon = skillIcons[index];
-          return <article className="panel skill-card" key={group.title}><span className="icon-tile"><Icon size={22} aria-hidden="true" /></span><h3>{group.title}</h3><Tags items={group.items} /></article>;
+          return <article className="panel skill-card" key={group.title}><span className="icon-tile"><Icon size={22} aria-hidden="true" /></span><h3>{group.title}</h3><p>{group.items.join(" · ")}</p></article>;
         })}
       </div>
     </Section>
@@ -153,7 +168,7 @@ function Projects() {
           <span className="icon-tile"><Code2 size={22} aria-hidden="true" /></span>
           <h3>{project.title}</h3>
           <p>{project.description}</p>
-          <Tags items={project.technologies} />
+          <p className="stack">{project.technologies.join(" · ")}</p>
           <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer"><Github size={18} aria-hidden="true" /> View on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
         </article>)}
       </div>
@@ -180,7 +195,7 @@ function Education() {
 
 function Resumes() {
   return (
-    <Section id="cv" title="Download my CV" description="Two versions tailored to different engineering roles.">
+    <Section id="cv" title="Download my CV" >
       <div className="two-grid">
         {resumes.map(resume => <article key={resume.title} className="panel resume-card">
           <span className="icon-tile"><FileText size={22} aria-hidden="true" /></span>
@@ -199,7 +214,7 @@ function Contact() {
       <div className="panel contact-panel">
         <div>
           <h3>Let's connect</h3>
-          <p>For engineering opportunities, technical conversations or collaboration, reach out by email or LinkedIn.</p>
+          <p>I’m based in the Frankfurt area. Email is the easiest way to reach me.</p>
           <a className="email-link" href={"mailto:" + profile.email}>{profile.email}</a>
         </div>
         <div className="actions contact-actions">

@@ -7,41 +7,6 @@ export const profile = {
   languages: "English — professional working proficiency · German — B1",
 };
 
-export const caseStudies = [
-  {
-    title: "Production LLM integration",
-    category: "Applied AI",
-    challenge: "Help internal teams select suitable venues and prepare activity content across languages.",
-    contribution: "Integrated Gemini on Vertex AI into a production Java/Spring Boot bot, adapting a team-built ranking prototype. Combined model-driven ranking with rules, structured generation, prompt testing and human review.",
-    outcome: "Venue recommendations and LLM-generated titles and descriptions in four languages, with feedback from country teams and human approval.",
-    technologies: ["Java", "Spring Boot", "Gemini", "Vertex AI", "Structured outputs", "Prompt engineering"],
-  },
-  {
-    title: "Cloud Run migration",
-    category: "Backend & cloud",
-    challenge: "Modernize a production application's runtime and release process.",
-    contribution: "Independently migrated the Meet5 Bot from App Engine to Cloud Run. Containerized the Spring Boot application and automated container builds and deployments, with rollout validation and a rollback plan.",
-    outcome: "A container-based deployment workflow with revision rollback and repeatable releases.",
-    technologies: ["Google Cloud", "Cloud Run", "Docker", "Artifact Registry", "GitHub Actions", "CI/CD"],
-  },
-  {
-    title: "Product workflow automation",
-    category: "Backend engineering",
-    challenge: "Reduce repetitive work for internal community management teams.",
-    contribution: "Delivered REST APIs and scheduling, invitation and activity workflows. Used asynchronous processing, duplicate-prevention logic and user feedback to improve product operations.",
-    outcome: "Reusable scheduled and self-service workflows for internal teams.",
-    technologies: ["Java", "Spring Boot", "REST APIs", "Cloud Tasks", "Cloud Scheduler", "MySQL"],
-  },
-  {
-    title: "AI-assisted engineering workflows",
-    category: "Developer productivity",
-    challenge: "Make engineering plans, documentation and reviews more consistent.",
-    contribution: "Built reusable documentation workflows with Claude Code, Git and Notion through the Model Context Protocol (MCP). Incorporated risk assessment, test planning and rollback planning.",
-    outcome: "Repeatable engineering workflows with human ownership of planning, verification and delivery.",
-    technologies: ["Claude Code", "MCP", "Git", "Notion", "Jira"],
-  },
-];
-
 export const experiences = [
   {
     company: "Meet5 GmbH",

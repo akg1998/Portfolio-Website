@@ -164,3 +164,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* A compact reading layout shared by the work index and career history. */
+:root { --bg:#faf9f5; --header:#faf9f5fa; --surface:#faf9f5; --text:#192521; --muted:#45534e; --accent:#09624e; --border:#d6dbd5 }
+:root[data-theme="dark"] { --bg:#131b1a; --surface:#131b1a; --header:#131b1afa; --text:#f7f3e9; --muted:#bccac5; --accent:#8adbc1; --border:#34443f }
+:root[data-theme="light"] { --bg:#faf9f5; --header:#faf9f5fa; --surface:#faf9f5; --text:#192521; --muted:#45534e; --accent:#09624e; --border:#d6dbd5 }
+.site,:root[data-theme="light"] .site { background:var(--bg) }
+.shell { max-width:1030px }
+.hero { padding-block:54px; grid-template-columns: 1fr 210px }
+.hero h1,.section-heading h2,#story h3 { font-family:Georgia,serif; font-weight:normal; letter-spacing:-.04em }
+.hero h1 { font-size:clamp(2.6rem,6vw,5rem) }
+.hero-description { margin-block:16px; max-width:625px }
+.portrait { width:175px; border-radius:50%; border:none; box-shadow:none }
+.button,.icon-button { border-radius:5px }
+.icon-button { border:none }
+.panel { background:none; box-shadow:none; border:none; border-radius:0; border-top:1px solid var(--border); padding:22px 0 }
+.icon-tile { display:none }
+.reader { display:grid; grid-template-columns:34% 1fr; gap:6%; align-items:start }
+.choices button { width:100%; display:block; text-align:left; padding:14px 15px; border-bottom:1px solid var(--border); font-weight:600; line-height:1.45 }
+.choices small { display:block; color:var(--muted); font-weight:400; margin-bottom:3px }
+.choices button:hover,.choices button[aria-pressed=true] { background:var(--icon-bg); color:var(--accent) }
+.choices button[aria-pressed=true] { box-shadow:inset 3px 0 var(--accent) }
+#story h3 { font-size:clamp(1.65rem,2.4vw,2.05rem); line-height:1.18; margin:10px 0 18px }
+#story p { margin:0 0 15px; color:var(--muted); line-height:1.7 }
+.skills-grid,.two-grid { gap:0 34px }
+.skill-card p,.stack { font-size:.92rem }
+.project-card .text-link { padding-top:14px }
+.section { padding-bottom:36px }
+@media(max-width:720px){
+.hero { grid-template-columns:1fr; gap:12px; padding-block:28px }
+.portrait { width:72px }
+.reader { display:block }
+.choices { display:grid; grid-template-columns:1fr 1fr; margin-bottom:24px }
+.choices button { padding:10px; font-size:.88rem }
+}
