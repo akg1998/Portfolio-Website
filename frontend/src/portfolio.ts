@@ -4,7 +4,7 @@ export const profile = {
   email: "akshayghavale1998@gmail.com",
   github: "https://github.com/akg1998",
   linkedin: "https://www.linkedin.com/in/akshay-ghavale",
-  languages: "English — professional working proficiency · German — B1",
+  languages: "English — professional working proficiency · German — studied through B1 level",
 };
 
 export const experiences = [
