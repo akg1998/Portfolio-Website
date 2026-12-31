@@ -71,8 +71,8 @@ export const projects = [
 ];
 
 export const education = [
-  { degree: "M.Sc. Web Engineering", university: "Chemnitz University of Technology (TU Chemnitz), Germany", period: "2022 – May 2025", grade: "Grade: 2.0" },
-  { degree: "Bachelor’s in Computer Science", university: "Savitribai Phule Pune University, India", period: "2016 – 2020", grade: "Grade: 1.8" },
+  { degree: "M.Sc. Web Engineering", university: "Chemnitz University of Technology (TU Chemnitz), Germany", period: "2022 – May 2025", grade: "Grade: 2.02" },
+  { degree: "Bachelor’s in Computer Science", university: "Savitribai Phule Pune University, India", period: "2016 – 2020", grade: "Grade: 1.52" },
 ];
 
 export const resumes = [
